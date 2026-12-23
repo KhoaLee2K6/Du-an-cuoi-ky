@@ -1,3 +1,24 @@
+
+services:
+  # DU AN 1 - IRIS SVM
+  - type: web
+    name: iris-svm-api
+    runtime: python
+    plan: free
+    rootDir: "Du an 1"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+
+  # DU AN 2 - BREAST CANCER SVM
+  - type: web
+    name: breast-cancer-svm-api
+    runtime: python
+    plan: free
+    rootDir: "Du an 2"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn appcancer:app --host 0.0.0.0 --port $PORT
+
+  # DU AN 3 - AIR QUALITY FORECAST
   - type: web
     name: air-quality-forecast-api
     runtime: python
@@ -6,6 +27,7 @@
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn forecast_app:app --host 0.0.0.0 --port $PORT
 
+  # DU AN 4 - MOVIEMATCH
   - type: web
     name: moviematch-api
     runtime: python
