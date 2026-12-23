@@ -1,7 +1,0 @@
-type: web
-name: air-quality-forecast-api
-runtime: python
-plan: free
-rootDir: "Du an 3"
-buildCommand: pip install -r requirements.txt && python -c "from forecast_app import run_training_pipeline; run_training_pipeline()"
-startCommand: uvicorn forecast_app:app --host 0.0.0.0 --port $PORT
