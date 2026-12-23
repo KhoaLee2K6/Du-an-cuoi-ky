@@ -534,8 +534,10 @@ consumer = RealtimeConsumer(model_service)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     if not model_service.ready:
-        run_training_pipeline()
-        model_service.reload()
+        raise RuntimeError(
+            "Model artifacts not found. Please train the model during build."
+        )
+
     await consumer.start()
     yield
     await consumer.stop()
