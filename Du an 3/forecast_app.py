@@ -250,7 +250,7 @@ def _build_models() -> Dict[str, object]:
     hgb = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, random_state=42)
     voting = VotingRegressor(estimators=[("rf", rf), ("extra", extra), ("hgb", hgb)], weights=[0.4, 0.35, 0.25], n_jobs=-1)
     stacking = StackingRegressor(estimators=[("rf", rf), ("extra", extra), ("hgb", hgb)], final_estimator=Ridge(alpha=1.0), cv=TimeSeriesSplit(n_splits=5), n_jobs=-1, passthrough=False)
-    return {"random_forest": rf, "voting": voting, "stacking": stacking}
+    return {"random_forest": rf, "voting": voting}
 
 def _evaluate(model, X, y) -> dict:
     pred = model.predict(X)
