@@ -1,0 +1,28 @@
+  - type: web
+    name: air-quality-forecast-api
+    runtime: python
+    plan: free
+    rootDir: "Du an 3"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn forecast_app:app --host 0.0.0.0 --port $PORT
+
+  - type: web
+    name: moviematch-api
+    runtime: python
+    plan: free
+    rootDir: "Du an 4"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn appmovie:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: moviematch-db
+          property: connectionString
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+databases:
+  - name: moviematch-db
+    plan: free
+    databaseName: moviematch
+    user: moviematch
