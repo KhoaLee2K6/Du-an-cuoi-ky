@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+psycopg[binary]
+Jinja2
+python-multipart

@@ -1,0 +1,146 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #18202a;
+  --muted: #667085;
+  --accent: #5b4bdb;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px max(20px, calc((100% - 1040px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.docs-link,
+.back {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.container {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 52px 0;
+}
+
+.hero,
+.selected {
+  padding: 44px;
+  border-radius: 24px;
+  background: #ece9ff;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: .78rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  margin: 10px 0 16px;
+}
+
+h2 {
+  margin-top: 34px;
+}
+
+.search {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  color: white;
+  background: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: block;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(16,24,40,.05);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+}
+
+.card p,
+.card small {
+  color: var(--muted);
+}
+
+.rank {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+@media (max-width: 620px) {
+  .container {
+    padding-top: 28px;
+  }
+
+  .hero,
+  .selected {
+    padding: 26px;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+}

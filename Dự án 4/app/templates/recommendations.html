@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Goi y cho {{ movie.title }}{% endblock %}
+
+{% block content %}
+
+<a class="back" href="/">&larr; Tim phim khac</a>
+
+<section class="selected">
+  <p class="eyebrow">PHIM DA CHON</p>
+
+  <h1>{{ movie.title }}</h1>
+
+  <p>{{ movie.genres | replace('|', ' / ') }}</p>
+</section>
+
+<h2>Phim tuong tu</h2>
+
+{% if recommendations %}
+
+<div class="grid">
+
+  {% for item in recommendations %}
+
+  <article class="card">
+
+    <span class="rank">#{{ item.rank }}</span>
+
+    <h3>{{ item.title }}</h3>
+
+    <p>{{ item.genres | replace('|', ' / ') }}</p>
+
+    <small>
+      Tuong dong {{ "%.3f" | format(item.similarity) }} /
+      {{ item.common_raters }} nguoi danh gia chung /
+      {{ "%.2f" | format(item.average_rating) }}/5
+    </small>
+
+  </article>
+
+  {% endfor %}
+
+</div>
+
+{% else %}
+
+<p>
+  Phim nay chua co du du lieu de tao goi y dang tin cay.
+</p>
+
+{% endif %}
+
+{% endblock %}

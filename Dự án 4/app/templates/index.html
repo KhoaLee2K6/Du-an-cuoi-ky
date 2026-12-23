@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Tim phim - MovieMatch{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <p class="eyebrow">MOVIELENS RECOMMENDER</p>
+
+  <h1>Tim mot bo phim ban thich</h1>
+
+  <p>
+    Chon mot phim de xem cac phim co mau danh gia tuong tu.
+  </p>
+
+  <form class="search" method="get" action="/">
+    <input
+      name="q"
+      value="{{ query }}"
+      placeholder="Vi du: Toy Story"
+      required
+    >
+
+    <button type="submit">Tim phim</button>
+  </form>
+</section>
+
+{% if query %}
+
+<section>
+  <h2>Ket qua cho &ldquo;{{ query }}&rdquo;</h2>
+
+  {% if movies %}
+
+  <div class="grid">
+
+    {% for movie in movies %}
+
+    <a
+      class="card"
+      href="/recommendations/{{ movie.movie_id }}"
+    >
+      <h3>{{ movie.title }}</h3>
+
+      <p>{{ movie.genres | replace('|', ' / ') }}</p>
+
+      <small>
+        {{ "%.2f" | format(movie.average_rating) }}/5 /
+        {{ movie.rating_count }} luot
+      </small>
+    </a>
+
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+
+  <p>Khong tim thay phim phu hop.</p>
+
+  {% endif %}
+</section>
+
+{% endif %}
+
+{% endblock %}
