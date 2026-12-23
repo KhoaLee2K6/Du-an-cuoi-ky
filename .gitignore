@@ -1,12 +1,22 @@
-﻿__pycache__/
+﻿# Python
+__pycache__/
 *.py[cod]
+*.pyo
+
+# Virtual environments
 .venv/
 venv/
+
+# Environment variables
 .env
 .env.*
 !.env.example
 
+# System files
 desktop.ini
 .DS_Store
 
+# Logs and temporary files
 *.log
+*.tmp
+*.bak
