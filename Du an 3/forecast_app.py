@@ -22,7 +22,6 @@ from sklearn.ensemble import (
     ExtraTreesRegressor,
     HistGradientBoostingRegressor,
     RandomForestRegressor,
-    StackingRegressor,
     VotingRegressor,
 )
 from sklearn.linear_model import Ridge
@@ -281,22 +280,9 @@ def _build_models() -> Dict[str, object]:
         n_jobs=-1
     )
 
-    stacking = StackingRegressor(
-        estimators=[
-            ("rf", rf),
-            ("extra", extra),
-            ("hgb", hgb)
-        ],
-        final_estimator=Ridge(alpha=1.0),
-        cv=TimeSeriesSplit(n_splits=3),
-        n_jobs=-1,
-        passthrough=False
-    )
-
     return {
         "random_forest": rf,
         "voting": voting,
-        "stacking": stacking
     }
 
 
@@ -325,22 +311,9 @@ def _build_models() -> Dict[str, object]:
         n_jobs=-1
     )
 
-    stacking = StackingRegressor(
-        estimators=[
-            ("rf", rf),
-            ("extra", extra),
-            ("hgb", hgb)
-        ],
-        final_estimator=Ridge(alpha=1.0),
-        cv=TimeSeriesSplit(n_splits=3),
-        n_jobs=-1,
-        passthrough=False
-    )
-
     return {
         "random_forest": rf,
         "voting": voting,
-        "stacking": stacking
     }
 
 
@@ -414,7 +387,6 @@ def run_training_pipeline() -> None:
     display_names = {
         "random_forest": "rf-v1",
         "voting": "rf-voting-v1",
-        "stacking": "rf-stacking-v1"
     }
 
     test_metrics["best_model"] = display_names.get(best_name, best_name)
